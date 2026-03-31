@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+    depends_on: []   # Add telemt service here if running in the same compose stack
+
+# To run alongside telemt in the same stack, uncomment and configure:
+#  telemt:
+#    image: telemt/telemt:latest
+#    restart: unless-stopped
+#    ports:
+#      - "9091:9091"
+#    volumes:
+#      - ./telemt-config:/etc/telemt
